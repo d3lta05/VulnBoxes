@@ -1,0 +1,8 @@
+$TTL 3600
+@       IN  SOA dns01.pinecrest.local. hostmaster.pinecrest.local. (
+                2026111601 3600 600 86400 3600 )
+@       IN  NS   dns01.pinecrest.local.
+10      IN  PTR  web01.pinecrest.local.
+20      IN  PTR  web02.pinecrest.local.
+30      IN  PTR  db01.pinecrest.local.
+53      IN  PTR  dns01.pinecrest.local.

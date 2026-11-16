@@ -1,0 +1,10 @@
+options {
+    directory "/var/cache/bind";
+    listen-on { any; };
+    listen-on-v6 { none; };
+    recursion no;
+    dnssec-validation no;
+
+    // MISCONFIGURATION: anyone can request a full zone transfer (AXFR).
+    allow-transfer { any; };
+};

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="warn">Development instance. Templates are rendered live so designers can test formatting. Do not expose outside the corporate network.</p>
+<h2>Preview a shipping label</h2>
+<form action="/preview" method="get">
+  <label>Recipient <input name="recipient" placeholder="Jane Doe"></label>
+  <label>Address <input name="address" placeholder="123 Main St, Orlando FL"></label>
+  <button type="submit">Preview</button>
+</form>
+{% endblock %}

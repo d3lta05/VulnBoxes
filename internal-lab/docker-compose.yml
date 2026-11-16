@@ -1,0 +1,73 @@
+# Pinecrest Logistics - internal network pentest lab
+# INTENTIONALLY VULNERABLE. The lab network is internal-only: no ports are
+# published to the host and the containers have no internet access.
+#
+#   docker compose up -d --build
+#   docker exec -it attacker bash
+#   docker compose logs | grep organizer     # flag values (organizers only)
+
+x-limits: &limits
+  mem_limit: 512m
+  pids_limit: 300
+  restart: unless-stopped
+
+services:
+  dns01:
+    build: ./dns01
+    container_name: dns01
+    hostname: dns01
+    networks:
+      lab: { ipv4_address: 10.10.10.53 }
+    <<: *limits
+
+  web01:
+    build: ./web01
+    container_name: web01
+    hostname: web01
+    networks:
+      lab: { ipv4_address: 10.10.10.10 }
+    <<: *limits
+
+  web02:
+    build: ./web02
+    container_name: web02
+    hostname: web02
+    networks:
+      lab: { ipv4_address: 10.10.10.20 }
+    <<: *limits
+
+  db01:
+    build: ./db01
+    container_name: db01
+    hostname: db01
+    networks:
+      lab: { ipv4_address: 10.10.10.30 }
+    <<: *limits
+
+  attacker:
+    build: ./attacker
+    container_name: attacker
+    hostname: attacker
+    stdin_open: true
+    tty: true
+    networks:
+      lab: { ipv4_address: 10.10.10.100 }
+    # Docker's embedded DNS won't forward to dns01 on an internal network,
+    # so pre-seed the obvious names. Players still need AXFR for the rest.
+    extra_hosts:
+      - "dns01.pinecrest.local:10.10.10.53"
+      - "web01.pinecrest.local:10.10.10.10"
+      - "intranet.pinecrest.local:10.10.10.10"
+      - "web02.pinecrest.local:10.10.10.20"
+      - "dev.pinecrest.local:10.10.10.20"
+      - "db01.pinecrest.local:10.10.10.30"
+    mem_limit: 1g
+    restart: unless-stopped
+
+networks:
+  lab:
+    driver: bridge
+    internal: true          # no route to the host LAN or the internet
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24

@@ -1,0 +1,28 @@
+$TTL 3600
+@       IN  SOA dns01.pinecrest.local. hostmaster.pinecrest.local. (
+                2026111601 ; serial
+                3600       ; refresh
+                600        ; retry
+                86400      ; expire
+                3600 )     ; minimum
+@           IN  NS    dns01.pinecrest.local.
+
+; --- servers ---
+dns01       IN  A     10.10.10.53
+web01       IN  A     10.10.10.10
+web02       IN  A     10.10.10.20
+db01        IN  A     10.10.10.30
+
+; --- service aliases ---
+intranet    IN  CNAME web01
+dev         IN  CNAME web02
+mysql       IN  CNAME db01
+ns1         IN  CNAME dns01
+
+; --- decommissioned (no longer answering) ---
+printer-02  IN  A     10.10.10.99
+
+; --- notes ---
+; "Temporary" note left by the ops team. Only visible with a zone transfer.
+it-notes    IN  TXT   "dns01 ops login while ticket #4471 is open: opsadmin / AXFR-is-n0t-a-backup"
+@           IN  TXT   "Pinecrest Logistics internal zone - authorized use only"
