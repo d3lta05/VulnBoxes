@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Sunk Cost Savings &amp; Loan{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}">
+      <span class="logo">$</span> Sunk Cost <small>Savings &amp; Loan</small>
+    </a>
+    <nav>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('dashboard') }}">Accounts</a>
+        {% if session.get('role') == 'admin' %}<a href="{{ url_for('admin_tools') }}">Admin Tools</a>{% endif %}
+        <a href="{{ url_for('logout') }}">Sign out</a>
+      {% else %}
+        <a href="{{ url_for('login') }}" class="btn">Online Banking</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>&copy; 2026 Sunk Cost Savings &amp; Loan. A fictional bank for CTF training. Not FDIC insured, not real.</footer>
+</body>
+</html>

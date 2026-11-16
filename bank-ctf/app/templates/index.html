@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Your money. Our problem.</h1>
+  <p>Banking with Sunk Cost since 1987. We've already invested too much to stop now.</p>
+  <a class="btn big" href="{{ url_for('login') }}">Sign in to Online Banking</a>
+</section>
+<section class="cards">
+  <div class="card"><h3>Checking</h3><p>No monthly fees*. <br><small>*Fees are charged daily.</small></p></div>
+  <div class="card"><h3>Savings</h3><p>Earn up to 0.01% APY on balances you'll never touch.</p></div>
+  <div class="card"><h3>Loans</h3><p>Already in too deep? Go deeper. Rates as low as "ask again later."</p></div>
+</section>
+<!-- dev note (jd): new login page still uses the old query builder, fix before go-live -->
+{% endblock %}

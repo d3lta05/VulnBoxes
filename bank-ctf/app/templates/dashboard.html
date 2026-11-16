@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Accounts - Sunk Cost{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Welcome back, {{ session.get('full_name') }}</h2>
+  {% if session.get('role') == 'admin' %}
+    <div class="notice">You are signed in with branch administrator privileges. <a href="{{ url_for('admin_tools') }}">Open Admin Tools &rarr;</a></div>
+  {% endif %}
+  <table>
+    <tr><th>Account</th><th>Type</th><th class="num">Balance</th></tr>
+    {% for a in accounts %}
+      <tr><td>{{ a.acct_number }}</td><td>{{ a.acct_type }}</td><td class="num">${{ "{:,.2f}".format(a.balance) }}</td></tr>
+    {% else %}
+      <tr><td colspan="3" class="muted">No accounts found.</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Admin Tools - Sunk Cost{% endblock %}
+{% block content %}
+<section class="panel">
+  <h2>Branch Connectivity Check</h2>
+  <p class="muted">Verify that a branch terminal or the core banking server is reachable.</p>
+  <form method="post" class="inline">
+    <input name="host" placeholder="e.g. 127.0.0.1" value="{{ host }}" autocomplete="off">
+    <button class="btn" type="submit">Ping</button>
+  </form>
+  {% if output is not none %}<pre class="term">{{ output }}</pre>{% endif %}
+</section>
+{% endblock %}

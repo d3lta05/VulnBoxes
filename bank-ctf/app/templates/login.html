@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign in - Sunk Cost{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h2>Online Banking Sign In</h2>
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+  <form method="post">
+    <label>Username <input name="username" autocomplete="off" required></label>
+    <label>Password <input name="password" type="password" required></label>
+    <button class="btn" type="submit">Sign in</button>
+  </form>
+  <p class="muted">Forgot your password? Please visit your nearest branch during business hours (Tuesdays, 10:00-10:15).</p>
+</section>
+{% endblock %}

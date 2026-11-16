@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel narrow">
+  <h2>403 - Access denied</h2>
+  <p>This page is restricted to branch administrators. <a href="{{ url_for('login') }}">Sign in</a></p>
+</section>
+{% endblock %}
