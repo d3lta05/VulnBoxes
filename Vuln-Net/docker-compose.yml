@@ -1,0 +1,17 @@
+services:
+  sunkcost:
+    build: .
+    container_name: sunkcost
+    hostname: sunkcost
+    ports:
+      # Bound to localhost by default. To let other machines on an isolated
+      # event LAN attack it, change 127.0.0.1 to the host's LAN IP.
+      - "127.0.0.1:8080:5000"   # web
+      - "127.0.0.1:2222:22"     # ssh
+    # Optional: pin the flags instead of generating random ones per start.
+    # environment:
+    #   USER_FLAG: "0123456789abcdef0123456789abcdef"
+    #   ROOT_FLAG: "fedcba9876543210fedcba9876543210"
+    mem_limit: 256m
+    pids_limit: 200
+    restart: unless-stopped
